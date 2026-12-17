@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.DS_Store
+*.log
+
+# Dữ liệu chạy thật: cơ sở dữ liệu JSON (thông tin thí sinh, mật khẩu băm), khóa ký phiên dev và các bản sao lưu.
+# Không đưa lên GitHub.
+server/data/
