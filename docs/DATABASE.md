@@ -147,7 +147,10 @@ Lưu ý khi ánh xạ:
 
 ## Chuyển dữ liệu hiện có sang MySQL
 
-Dữ liệu cũ nằm trong `server/data/db.json` (không có trên GitHub). Viết một script một lần: đọc file JSON, chèn từng bộ sưu tập vào bảng tương ứng (thứ tự: `admins`, `settings`, `topics`, `rounds`, `questions`, `students`, `submissions`, `attempts`, `posts`). Câu hỏi có thể nhập lại bằng `npm run import:questions -- server/import/nhom3-400-cau.json` (qua API, không phụ thuộc cơ sở dữ liệu).
+Dữ liệu cũ nằm trong `server/data/db.json` (không có trên GitHub). Viết một script một lần: đọc file JSON, chèn từng bộ sưu tập vào bảng tương ứng (thứ tự: `admins`, `settings`, `topics`, `rounds`, `questions`, `students`, `submissions`, `attempts`, `posts`). Với database mới (trống), nhập dữ liệu có sẵn trong repo bằng API, không phụ thuộc cơ sở dữ liệu:
+- **Câu hỏi (400 câu):** `npm run import:questions -- server/import/nhom3-400-cau.json` (server đang chạy; chạy lại không bị nhân đôi).
+- **Tin tức (5 bài):** `server/import/tin-tuc.json` — nhập ở trang quản trị (*Tin tức & nội dung → Tạo bài viết*) hoặc gọi `POST /api/admin/posts` với từng phần tử trong file.
+- Thí sinh, vòng thi, bài nộp: không có dữ liệu thật để chuyển (Ban tổ chức tạo mới); muốn dữ liệu thử thì dùng `npm run seed:demo` (hiện chỉ chạy với chế độ file JSON).
 
 ## Cấu hình đề xuất
 
